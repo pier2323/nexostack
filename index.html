@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoStack | Portafolio Digital 3D — Pier Luigi</title>
+  <meta name="description" content="NexoStack — Desarrollo Web Full Stack, Diseño de Apps y Reparación de PC y Laptops a domicilio en Venezuela." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#08080a; --bg-card:rgba(18,17,15,0.74); --gold:#d4af37; --gold-light:#f3d778; --gold-dim:rgba(212,175,55,0.28); --text:#f3f1ea; --muted:#a6a194; --radius:20px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,sans-serif; overflow-x:hidden; line-height:1.6; }
+    #bg-canvas { position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+    .content { position:relative; z-index:1; }
+    header { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(8,8,10,0.75); border-bottom:1px solid rgba(212,175,55,0.18); }
+    .nav-wrap { max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--gold-light); font-family:'Cinzel',serif; font-weight:700; font-size:1.2rem; letter-spacing:0.14em; }
+    .brand img { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--gold); object-fit:cover; box-shadow:0 0 16px rgba(212,175,55,0.35); }
+    nav { display:flex; align-items:center; gap:24px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:0.92rem; font-weight:600; transition:color 0.25s; }
+    nav a:hover { color:var(--gold-light); }
+    .btn-gold { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#c79a2b,#f3d778,#b88920); color:#0b0b0d !important; font-weight:800; padding:11px 22px; border-radius:999px; text-decoration:none; font-size:0.92rem; box-shadow:0 6px 26px rgba(212,175,55,0.32); transition:transform 0.25s,box-shadow 0.25s; }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 10px 34px rgba(212,175,55,0.5); }
+    .btn-outline { display:inline-flex; align-items:center; gap:8px; background:rgba(212,175,55,0.07); color:var(--gold-light); border:1.5px solid var(--gold-dim); font-weight:700; padding:11px 22px; border-radius:999px; text-decoration:none; font-size:0.92rem; transition:all 0.25s; }
+    .btn-outline:hover { background:rgba(212,175,55,0.16); border-color:var(--gold-light); transform:translateY(-2px); }
+    .hero { min-height:88vh; max-width:1180px; margin:0 auto; padding:68px 24px 58px; display:grid; grid-template-columns:1.15fr 0.85fr; align-items:center; gap:48px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:999px; border:1px solid var(--gold-dim); background:rgba(212,175,55,0.08); color:var(--gold-light); font-size:0.82rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px; }
+    .hero h1 { font-family:'Cinzel',serif; font-size:clamp(2.3rem,5vw,4rem); line-height:1.1; margin-bottom:18px; background:linear-gradient(135deg,#fff 15%,#f3d778 60%,#c29327 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { color:var(--muted); font-size:1.06rem; max-width:560px; margin-bottom:28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:32px; }
+    .stats { display:flex; gap:32px; flex-wrap:wrap; padding-top:22px; border-top:1px solid rgba(212,175,55,0.16); }
+    .stat strong { display:block; font-size:1.45rem; color:var(--gold-light); font-weight:800; }
+    .stat span { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+    .emblem-stage { perspective:1000px; display:flex; justify-content:center; }
+    .emblem-card { width:100%; max-width:380px; padding:28px; border-radius:28px; background:radial-gradient(circle at top,rgba(212,175,55,0.15),rgba(14,14,16,0.9) 70%); border:1px solid rgba(212,175,55,0.34); box-shadow:0 28px 80px rgba(0,0,0,0.75),0 0 50px rgba(212,175,55,0.14); text-align:center; transform-style:preserve-3d; transition:transform 0.18s ease-out; }
+    .emblem-card img { width:220px; height:220px; border-radius:22px; object-fit:cover; border:1.5px solid rgba(212,175,55,0.45); box-shadow:0 18px 40px rgba(0,0,0,0.7); transform:translateZ(36px); margin-bottom:18px; }
+    .emblem-card h3 { font-family:'Cinzel',serif; color:var(--gold-light); letter-spacing:0.14em; font-size:1.3rem; transform:translateZ(24px); }
+    .emblem-card p { color:var(--muted); font-size:0.9rem; margin-top:6px; transform:translateZ(18px); }
+    section { max-width:1180px; margin:0 auto; padding:74px 24px; }
+    .sec-head { text-align:center; margin-bottom:44px; }
+    .sec-head .eyebrow { color:var(--gold); font-size:0.82rem; font-weight:800; text-transform:uppercase; letter-spacing:0.16em; margin-bottom:10px; }
+    .sec-head h2 { font-family:'Cinzel',serif; font-size:clamp(1.8rem,3.2vw,2.6rem); color:var(--text); margin-bottom:10px; }
+    .sec-head p { color:var(--muted); max-width:620px; margin:0 auto; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:24px; perspective:1000px; }
+    .card-3d { background:var(--bg-card); backdrop-filter:blur(14px); border:1px solid rgba(212,175,55,0.22); border-radius:var(--radius); padding:28px; transform-style:preserve-3d; transition:transform 0.2s ease-out,border-color 0.25s,box-shadow 0.25s; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .card-3d:hover { border-color:var(--gold-light); box-shadow:0 20px 55px rgba(0,0,0,0.65),0 0 28px rgba(212,175,55,0.16); }
+    .card-icon { width:50px; height:50px; border-radius:14px; display:grid; place-items:center; font-size:1.5rem; background:rgba(212,175,55,0.12); border:1px solid var(--gold-dim); transform:translateZ(26px); }
+    .card-3d h3 { font-size:1.18rem; color:var(--gold-light); transform:translateZ(20px); }
+    .card-3d p { color:var(--muted); font-size:0.94rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .tag { font-size:0.76rem; font-weight:700; padding:4px 11px; border-radius:999px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.25); color:var(--gold-light); }
+    .repo-link { color:var(--gold-light); text-decoration:none; font-weight:700; font-size:0.88rem; display:inline-flex; align-items:center; gap:6px; margin-top:6px; }
+    .repo-link:hover { text-decoration:underline; }
+    .stack-wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:860px; margin:0 auto; }
+    .stack-pill { padding:11px 20px; border-radius:999px; background:rgba(18,17,15,0.8); border:1px solid var(--gold-dim); color:var(--text); font-weight:700; font-size:0.9rem; transition:all 0.25s; }
+    .stack-pill:hover { border-color:var(--gold-light); color:var(--gold-light); transform:translateY(-3px); }
+    .contact-box { background:linear-gradient(145deg,rgba(22,20,15,0.92),rgba(10,10,12,0.95)); border:1px solid rgba(212,175,55,0.35); border-radius:28px; padding:48px 32px; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,0.7); }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin:30px 0 34px; }
+    .contact-item { background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,55,0.2); border-radius:16px; padding:18px; }
+    .contact-item span { display:block; font-size:0.78rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:800; margin-bottom:4px; }
+    .contact-item a, .contact-item strong { color:var(--text); text-decoration:none; font-size:0.96rem; word-break:break-word; }
+    footer { text-align:center; padding:32px 24px 48px; color:var(--muted); font-size:0.86rem; border-top:1px solid rgba(212,175,55,0.12); }
+    .wa-float { position:fixed; right:22px; bottom:22px; z-index:60; background:linear-gradient(135deg,#c79a2b,#f3d778); color:#0a0a0c; font-weight:800; padding:13px 20px; border-radius:999px; text-decoration:none; box-shadow:0 10px 30px rgba(212,175,55,0.45); display:flex; align-items:center; gap:8px; font-size:0.92rem; }
+    @media (max-width:860px) { .hero { grid-template-columns:1fr; text-align:center; padding-top:40px; } .hero p { margin:0 auto 28px; } .hero-actions,.stats { justify-content:center; } nav a:not(.btn-gold) { display:none; } }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="content">
+    <header>
+      <div class="nav-wrap">
+        <a class="brand" href="#inicio">
+          <img class="brand-logo" alt="NexoStack Logo" />
+          <span>NEXOSTACK</span>
+        </a>
+        <nav>
+          <a href="#servicios">Servicios</a>
+          <a href="#proyectos">Proyectos GitHub</a>
+          <a href="#stack">Tecnologías</a>
+          <a href="#contacto">Contacto</a>
+          <a class="btn-gold" href="https://wa.me/584128381720?text=Hola%20NexoStack,%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div>
+          <div class="badge">🐺 Venezuela • Full Stack &amp; Soporte Técnico</div>
+          <h1>Soluciones Digitales y Soporte Tech de Alto Nivel</h1>
+          <p>Soy <strong>Pier Luigi</strong>, desarrollador <strong>Full Stack</strong> y fundador de <strong>NexoStack</strong>. Construyo páginas web modernas, aplicaciones a medida y ofrecemos <strong>reparación de PC y laptops a domicilio</strong> con garantía real.</p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="https://wa.me/584128381720?text=Hola%20NexoStack,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">💬 Escribir al WhatsApp</a>
+            <a class="btn-outline" href="https://github.com/pier2323" target="_blank" rel="noopener">💻 Ver GitHub (@pier2323)</a>
+            <a class="btn-outline" href="https://www.instagram.com/nexostack.ve/" target="_blank" rel="noopener">📸 @nexostack.ve</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>100%</strong><span>Atención Garantizada</span></div>
+            <div class="stat"><strong>A Domicilio</strong><span>Revisión PC &amp; Laptops</span></div>
+            <div class="stat"><strong>Full Stack</strong><span>Webs &amp; Apps a Medida</span></div>
+          </div>
+        </div>
+        <div class="emblem-stage">
+          <div class="emblem-card tilt-card">
+            <img class="brand-logo" alt="Emblema Lobo NexoStack" />
+            <h3>NEXOSTACK</h3>
+            <p>Precisión en hardware. Potencia en software.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <div class="sec-head">
+          <div class="eyebrow">Lo que hacemos</div>
+          <h2>Servicios NexoStack</h2>
+          <p>Combinamos ingeniería de software Full Stack con soporte técnico especializado para particulares, emprendedores y empresas.</p>
+        </div>
+        <div class="grid">
+          <article class="card-3d tilt-card"><div class="card-icon">💻</div><h3>Reparación de PC y Laptops</h3><p><strong>¡Revisamos tu equipo a domicilio!</strong> Mantenimiento preventivo, limpieza interna, pasta térmica, SSD/RAM, formateo y diagnóstico completo.</p><div class="tags"><span class="tag">A Domicilio</span><span class="tag">SSD &amp; RAM</span><span class="tag">Garantía</span></div></article>
+          <article class="card-3d tilt-card"><div class="card-icon">🌐</div><h3>Páginas Web Full Stack</h3><p>Sitios web corporativos, landing pages 3D y portales rápidos optimizados para móvil que convierten visitantes en clientes por WhatsApp.</p><div class="tags"><span class="tag">PHP / Laravel</span><span class="tag">JS / 3D</span><span class="tag">SEO</span></div></article>
+          <article class="card-3d tilt-card"><div class="card-icon">📱</div><h3>Apps y Sistemas a Medida</h3><p>Aplicaciones web, tiendas online, paneles administrativos, control de inventario y sistemas personalizados para automatizar tu negocio.</p><div class="tags"><span class="tag">Full Stack</span><span class="tag">APIs</span><span class="tag">Bases de Datos</span></div></article>
+        </div>
+      </section>
+
+      <section id="proyectos">
+        <div class="sec-head">
+          <div class="eyebrow">Portafolio conectado a GitHub (@pier2323)</div>
+          <h2>Proyectos Destacados</h2>
+          <p>Repositorios reales sincronizados directamente desde mi perfil de GitHub.</p>
+        </div>
+        <div class="grid" id="github-projects"></div>
+      </section>
+
+      <section id="stack">
+        <div class="sec-head"><div class="eyebrow">Herramientas</div><h2>Stack Tecnológico</h2></div>
+        <div class="stack-wrap">
+          <span class="stack-pill">PHP &amp; Laravel</span><span class="stack-pill">JavaScript (ES6+)</span><span class="stack-pill">HTML5 &amp; CSS3</span><span class="stack-pill">Three.js / WebGL 3D</span><span class="stack-pill">MySQL / SQL</span><span class="stack-pill">Git &amp; GitHub</span><span class="stack-pill">Linux &amp; Servidores</span><span class="stack-pill">Hardware PC &amp; Laptops</span>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="contact-box">
+          <div style="color:var(--gold);font-weight:800;letter-spacing:0.16em;text-transform:uppercase;font-size:0.82rem;margin-bottom:8px;">Trabajemos juntos</div>
+          <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:10px;">Horario y Contacto Directo</h2>
+          <p style="color:var(--muted);max-width:560px;margin:0 auto;">Escríbenos hoy mismo para cotizar tu página web, aplicación o agendar revisión de tu PC/laptop a domicilio.</p>
+          <div class="contact-grid">
+            <div class="contact-item"><span>WhatsApp</span><a href="https://wa.me/584128381720" target="_blank" rel="noopener">0412-838-1720</a></div>
+            <div class="contact-item"><span>Correo</span><a href="mailto:nexostack6@gmail.com">nexostack6@gmail.com</a></div>
+            <div class="contact-item"><span>Horario</span><strong>Lun–Vie 8AM–6PM<br />Sáb 9AM–2PM</strong></div>
+            <div class="contact-item"><span>Redes</span><a href="https://www.instagram.com/nexostack.ve/" target="_blank" rel="noopener">@nexostack.ve</a> · <a href="https://www.linkedin.com/in/pier-luigi-1a366820b/" target="_blank" rel="noopener">LinkedIn</a></div>
+          </div>
+          <a class="btn-gold" href="https://wa.me/584128381720?text=Hola%20NexoStack,%20vengo%20desde%20tu%20portafolio%203D" target="_blank" rel="noopener">⚡ Cotizar ahora por WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 <strong>NexoStack</strong> — Pier Luigi • Venezuela • Todos los derechos reservados.</footer>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/584128381720?text=Hola%20NexoStack,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+    const LOGO_DATA = "data:image/jpeg;base64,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";
+    document.querySelectorAll('.brand-logo').forEach(img => img.src = LOGO_DATA);
+
+    (function init3D() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('bg-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 12;
+      const coreGroup = new THREE.Group();
+      coreGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.8, 1), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.25, wireframe: true, transparent: true, opacity: 0.28 })));
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xf3d778, transparent: true, opacity: 0.32 });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.025, 16, 120), ringMat); ring1.rotation.x = Math.PI / 2.6;
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.018, 16, 120), ringMat); ring2.rotation.y = Math.PI / 3;
+      coreGroup.add(ring1, ring2); coreGroup.position.set(3.2, 0.4, -2); scene.add(coreGroup);
+      const pCount = 900, pos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) { pos[i*3]=(Math.random()-0.5)*34; pos[i*3+1]=(Math.random()-0.5)*26; pos[i*3+2]=(Math.random()-0.5)*20; }
+      const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xe6c15a, size: 0.065, transparent: true, opacity: 0.65 }));
+      scene.add(particles);
+      const l1 = new THREE.PointLight(0xf3d778, 35, 30); l1.position.set(6, 6, 8);
+      scene.add(l1, new THREE.AmbientLight(0xffffff, 0.6));
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', e => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; });
+      window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+      (function animate() {
+        requestAnimationFrame(animate);
+        const sr = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+        coreGroup.rotation.y += 0.0032; coreGroup.rotation.x += 0.0014; ring1.rotation.z += 0.004; ring2.rotation.x -= 0.003;
+        coreGroup.position.y = 0.4 - sr * 3.5; particles.rotation.y += 0.0007;
+        camera.position.x += (mx * 1.1 - camera.position.x) * 0.04; camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0); renderer.render(scene, camera);
+      })();
+    })();
+
+    function bindTilt() {
+      document.querySelectorAll('.tilt-card').forEach(c => {
+        c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left)/r.width - 0.5, y = (e.clientY - r.top)/r.height - 0.5; c.style.transform = `rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`; });
+        c.addEventListener('mouseleave', () => { c.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)'; });
+      });
+    }
+
+    const curated = {
+      'nexostack': { title: 'Portafolio Digital 3D NexoStack', desc: 'Sitio web corporativo interactivo con WebGL/Three.js, tarjetas 3D y sincronización en vivo con GitHub.', tags: ['Three.js', '3D WebGL', 'Full Stack'] },
+      'UAI': { title: 'Sistema Web UAI', desc: 'Aplicación web institucional desarrollada en PHP para gestión de procesos y módulos administrativos.', tags: ['PHP', 'Backend', 'Web App'] },
+      'uai-app-2': { title: 'UAI App v2', desc: 'Segunda versión de la aplicación web en PHP enfocada en arquitectura modular y experiencia de usuario.', tags: ['PHP', 'Full Stack', 'Web'] },
+      'netflix-curso20': { title: 'Interfaz Streaming Clone', desc: 'Maquetación de plataforma estilo streaming con catálogo visual responsivo.', tags: ['Frontend', 'UI/UX', 'Responsive'] },
+      'Curso20': { title: 'Fundamentos Web & HTML5', desc: 'Colección de prácticas y componentes web estructurados con HTML5 y diseño adaptable.', tags: ['HTML5', 'Web', 'Frontend'] }
+    };
+
+    function renderRepos(repos) {
+      const box = document.getElementById('github-projects');
+      box.innerHTML = repos.filter(r => r.name !== 'pier2323').map(r => {
+        const m = curated[r.name] || {};
+        const title = m.title || r.name;
+        const desc = (r.description && r.description.trim()) ? r.description : (m.desc || 'Proyecto desarrollado y publicado en GitHub.');
+        const tags = m.tags || [r.language || 'Full Stack', 'GitHub'];
+        return `<article class="card-3d tilt-card"><div><div class="card-icon">⚡</div><h3 style="margin-top:14px;">${title}</h3><p style="margin-top:8px;">${desc}</p></div><div><div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><a class="repo-link" href="${r.html_url}" target="_blank" rel="noopener">Ver repositorio en GitHub →</a></div></article>`;
+      }).join('');
+      bindTilt();
+    }
+
+    const fallback = Object.keys(curated).map(n => ({ name: n, html_url: `https://github.com/pier2323/${n}`, language: curated[n].tags[0], description: curated[n].desc }));
+    fetch('https://api.github.com/users/pier2323/repos?sort=updated&per_page=10')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => Array.isArray(d) && d.length ? renderRepos(d) : renderRepos(fallback))
+      .catch(() => renderRepos(fallback));
+    bindTilt();
+  </script>
+</body>
+</html>
